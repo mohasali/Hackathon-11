@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/tailwind.js"></script>
+    <title>Snack Council</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600;700&family=Quicksand:wght@300;500;700&display=swap');
+        
+        body { font-family: 'Quicksand', sans-serif; }
+        .font-bubbly { font-family: 'Fredoka', sans-serif; }
+
+        /* Background Pattern */
+        .bg-confetti {
+            background-color: #fff7ed;
+            background-image: radial-gradient(#fdba74 2px, transparent 2px), radial-gradient(#fca5a5 2px, transparent 2px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-orange-50 text-slate-800 min-h-screen flex flex-col items-center justify-center p-6 relative overflow-y-auto">
+    
+    <!-- Background -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10 bg-confetti opacity-60"></div>
+
+    <!-- Stats Top Right -->
+    <div class="fixed top-4 right-4 md:top-6 md:right-6 text-right z-50 pointer-events-none">
+        <div class="bg-white/80 backdrop-blur-md px-4 py-2 rounded-2xl shadow-sm border border-orange-100">
+            <div class="text-[10px] font-black tracking-widest text-orange-400 uppercase">Voters Online</div>
+            <div class="text-xl font-bubbly font-black text-slate-700">12 🐙</div>
+        </div>
+    </div>
+
+    <!-- ==========================
+         STATE: IDLE
+    =========================== -->
+    <div id="idleState" class="text-center transition-all duration-700 relative z-10 py-10 w-full max-w-md">
+        <!-- Mascot -->
+        <div class="mb-6 relative inline-block group cursor-pointer">
+            <!-- Orange Glow -->
+            <div class="absolute inset-0 bg-orange-400 blur-[50px] opacity-20 group-hover:opacity-40 transition-opacity rounded-full"></div>
+            
+            <svg class="w-48 h-48 mx-auto transform transition-transform group-hover:scale-105 group-hover:rotate-3 duration-300" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Sleeping ZZZs -->
+                <path class="opacity-0 group-hover:opacity-100 transition-opacity" d="M18 4L20 4L18 6L20 6" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                
+                <path d="M12 4C7 4 3 8 3 13C3 18 6 21 6 21" stroke="#EA580C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M21 13C21 8 17 4 12 4" stroke="#EA580C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M21 13C21 18 18 21 18 21" stroke="#EA580C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Eyes (Closed for idle) -->
+                <path d="M8 12C8 12 9 13 10 12" stroke="#EA580C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M14 12C14 12 15 13 16 12" stroke="#EA580C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Tentacles -->
+                <path d="M6 21C5 23 7 24 8 23" stroke="#EA580C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M10 21C10 23 11 24 12 23" stroke="#EA580C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M14 21C14 23 15 24 16 23" stroke="#EA580C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M18 21C19 23 17 24 16 23" stroke="#EA580C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+        
+        <h1 class="text-orange-500 text-4xl font-bubbly font-black tracking-tight">Snack Guard</h1>
+        <p class="text-slate-500 font-bold mt-2">No active quests right now.</p>
+    </div>
+
+    <div id="voteState" class="hidden w-full max-w-xl transform transition-all duration-500 scale-95 opacity-0 z-20 my-auto py-10">
+        
+        <div class="bg-white/80 backdrop-blur-xl border-4 border-white p-6 md:p-8 rounded-[2.5rem] shadow-[0_20px_60px_-15px_rgba(249,115,22,0.2)] relative overflow-hidden">
+            
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 mb-2">
+                        <span class="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
+                        <span class="text-[10px] font-black text-orange-600 uppercase tracking-widest">New Quest</span>
+                    </div>
+                    
+                    <div class="text-2xl md:text-3xl font-bubbly font-black text-slate-800 leading-tight">
+                        <span class="text-orange-500">Dave</span> wants<br>
+                        a KitKat (Slot 3)
+                    </div>
+                </div>
+                <div class="relative w-16 h-16 bg-orange-500 rounded-2xl flex flex-col items-center justify-center shrink-0 shadow-lg text-white transform rotate-3">
+                    <span id="timer" class="text-2xl font-black font-bubbly leading-none">60</span>
+                    <span class="text-[10px] font-bold uppercase">Secs</span>
+                </div>
+            </div>
+
+            <div class="bg-blue-50 border-2 border-blue-100 p-6 rounded-3xl mb-8 relative">
+                <div class="absolute -top-3 -left-2 bg-blue-500 text-white w-8 h-8 rounded-full flex items-center justify-center text-xl shadow-md">💬</div>
+                
+                <div class="text-[10px] font-black text-blue-400 uppercase tracking-widest mb-1 ml-4">The "Social Tax"</div>
+                <div class="font-bold text-lg text-slate-700 ml-1">
+                    "I cleaned up the pizza boxes from the breakout area and restocked the napkins!"
+                </div>
+            </div>
+
+            <div class="mb-8 space-y-2">
+                <div class="flex justify-between text-xs font-black uppercase tracking-wider px-2">
+                    <span class="text-green-500">👍 Yes! (Consensus)</span>
+                    <span class="text-slate-400">Target: 75%</span>
+                    <span class="text-red-400">👎 No</span>
+                </div>
+                
+                <div class="h-8 w-full bg-slate-100 rounded-full border-2 border-slate-200 relative overflow-hidden flex">
+                    <div id="appBar" class="h-full bg-green-400 transition-all duration-500 flex items-center justify-end pr-2" style="width: 10%"></div>
+                    <div id="rejBar" class="h-full bg-red-400 ml-auto transition-all duration-500" style="width: 5%"></div>
+                    
+                    <div class="absolute left-[75%] top-0 bottom-0 w-0.5 bg-slate-300 z-10 border-r-2 border-dashed border-slate-400"></div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <button onclick="castVote('APPROVE')" class="group bg-green-500 hover:bg-green-400 text-white h-24 rounded-3xl transition-all shadow-[0_6px_0_rgb(21,128,61)] hover:shadow-[0_3px_0_rgb(21,128,61)] hover:translate-y-[3px] active:translate-y-[6px] active:shadow-none flex flex-col items-center justify-center">
+                    <span class="text-3xl mb-1 group-hover:scale-125 transition-transform">🔓</span>
+                    <span class="text-xs font-black uppercase tracking-widest">Unlock It</span>
+                </button>
+
+                <button onclick="castVote('REJECT')" class="group bg-white border-2 border-slate-200 hover:border-red-200 hover:bg-red-50 text-slate-400 hover:text-red-500 h-24 rounded-3xl transition-all flex flex-col items-center justify-center active:scale-95">
+                    <span class="text-3xl mb-1 grayscale group-hover:grayscale-0 transition-all">🔒</span>
+                    <span class="text-xs font-black uppercase tracking-widest">Keep Locked</span>
+                </button>
+            </div>
+
+            <div id="voteOverlay" class="hidden absolute inset-0 bg-white/95 backdrop-blur-md z-20 flex flex-col items-center justify-center rounded-[2.5rem]">
+                <div class="text-6xl mb-4 animate-[bounce_1s_infinite]">📨</div>
+                <div class="text-2xl font-bubbly font-black text-slate-800">Vote Sent!</div>
+                <div class="text-sm text-orange-500 font-bold mt-1">Thanks for participating!</div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const socket = new WebSocket('ws://' + window.location.host);
+        let currentThreshold = 0;
+
+        socket.onmessage = (event) => {
+            const data = JSON.parse(event.data);
+
+            if (data.type === 'USER_COUNT') {
+                document.querySelector('.font-bubbly.text-slate-700').innerText = data.count + " 🐙";
+            }
+
+            if (data.type === 'NEW_PROPOSAL') {
+                currentThreshold = data.proposal.threshold;
+                
+                document.getElementById('idleState').classList.add('hidden');
+                document.getElementById('voteState').classList.remove('hidden');
+                document.getElementById('voteState').classList.remove('opacity-0', 'scale-95');
+
+
+                const headerHtml = `<span class="text-orange-500">${data.proposal.name}</span> wants<br> Slot ${data.proposal.slot}`;
+                document.querySelector('.text-2xl.font-bubbly').innerHTML = headerHtml;
+
+                document.querySelector('.text-lg.text-slate-700').innerText = `"${data.proposal.contribution}"`;
+
+                document.getElementById('appBar').style.width = '0%';
+                document.getElementById('rejBar').style.width = '0%';
+                document.getElementById('voteOverlay').classList.add('hidden');
+            }
+
+            if (data.type === 'VOTE_UPDATE') {
+                const appPercent = (data.approvals / currentThreshold) * 100; // 100% means threshold met
+                
+                document.getElementById('appBar').style.width = Math.min(appPercent, 100) + '%';
+                
+                document.getElementById('rejBar').style.width = (data.rejects * 10) + '%'; 
+            }
+
+            if (data.type === 'TIMER_UPDATE') {
+                document.getElementById('timer').innerText = data.seconds;
+            }
+
+            if (data.type === 'RESULT') {
+                const overlay = document.getElementById('voteOverlay');
+                const overlayText = overlay.querySelector('.text-2xl');
+                
+                overlay.classList.remove('hidden');
+                
+                if (data.status === 'SUCCESS') {
+                    overlayText.innerText = "ACCEPTED! 🎉";
+                    overlayText.className = "text-2xl font-bubbly font-black text-green-500";
+                } else {
+                    overlayText.innerText = "REJECTED 💀";
+                    overlayText.className = "text-2xl font-bubbly font-black text-red-500";
+                }
+
+                setTimeout(() => {
+                    location.reload(); 
+                }, 4000);
+            }
+        };
+
+        function castVote(decision) {
+            socket.send(JSON.stringify({ action: decision }));
+            
+            const overlay = document.getElementById('voteOverlay');
+            overlay.classList.remove('hidden');
+        }
+    
+    </script>
+
+</body>
+</html>

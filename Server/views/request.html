@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/tailwind.js"></script>
+    <title>Snack Quest</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600;700&family=Quicksand:wght@300;500;700&display=swap');
+        
+        body { font-family: 'Quicksand', sans-serif; }
+        .font-bubbly { font-family: 'Fredoka', sans-serif; }
+
+        /* Bouncy Animation */
+        @keyframes bounce-gentle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-bounce-gentle { animation: bounce-gentle 3s ease-in-out infinite; }
+
+        .bg-dots {
+            background-color: #fff7ed;
+            background-image: radial-gradient(#fdba74 2px, transparent 2px);
+            background-size: 30px 30px;
+        }
+    </style>
+</head>
+<body class="bg-orange-50 text-slate-800 min-h-screen w-full flex items-center justify-center p-4 overflow-y-auto relative selection:bg-orange-200">
+
+    <div class="fixed inset-0 bg-dots opacity-50 pointer-events-none -z-10"></div>
+    
+    <div id="mainCard" class="relative w-full max-w-md bg-white border-4 border-orange-100 p-6 md:p-8 rounded-[2.5rem] shadow-[0_20px_50px_-12px_rgba(249,115,22,0.15)] transition-all duration-500 my-4 md:my-0">
+        
+        <div class="text-center mb-6">
+            <div class="inline-block relative">
+                <div class="w-24 h-24 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-3 animate-bounce-gentle border-4 border-white shadow-lg">
+                    <svg width="60" height="60" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C7 2 3 6 3 11C3 16 6 19 6 19" stroke="#EA580C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M21 11C21 6 17 2 12 2" stroke="#EA580C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M21 11C21 16 18 19 18 19" stroke="#EA580C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="9" cy="11" r="1.5" fill="#EA580C"/>
+                        <circle cx="15" cy="11" r="1.5" fill="#EA580C"/>
+                        <path d="M10 14C10 14 11 15 12 15C13 15 14 14 14 14" stroke="#EA580C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M6 19C5 21 7 22 8 21" stroke="#EA580C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M10 19C10 21 11 22 12 21" stroke="#EA580C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M14 19C14 21 15 22 16 21" stroke="#EA580C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M18 19C19 21 17 22 16 21" stroke="#EA580C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="absolute -top-2 -right-4 bg-yellow-400 text-yellow-900 text-xs font-black px-2 py-1 rounded-full transform rotate-12 shadow-sm border border-white">
+                    HUNGRY?
+                </div>
+            </div>
+            <h1 class="text-3xl font-bubbly font-black text-orange-500 tracking-tight">Snack Time!</h1>
+            <p class="text-slate-400 font-bold text-sm mt-1">Convince the team, get the goods.</p>
+        </div>
+
+        <div id="requestForm" class="space-y-5">
+            
+            <div class="group">
+                <label class="block text-xs font-black text-orange-300 uppercase tracking-widest mb-2 ml-3">Your Name</label>
+                <input id="userName" type="text" placeholder="e.g. Joe" 
+                       class="w-full bg-slate-50 border-2 border-slate-100 text-slate-700 p-4 rounded-2xl focus:outline-none focus:bg-white focus:border-orange-400 transition-all placeholder-slate-300 font-bold text-lg shadow-inner">
+            </div>
+
+            <div>
+                <label class="block text-xs font-black text-orange-300 uppercase tracking-widest mb-3 ml-3">Pick a Treat</label>
+                <div class="grid grid-cols-6 gap-2">
+                    <button onclick="selectSlot(1)" class="slot-btn aspect-square rounded-xl border-2 border-slate-100 bg-slate-50 hover:bg-orange-50 hover:border-orange-200 flex items-center justify-center transition-all font-bubbly font-bold text-slate-400 hover:text-orange-500 group relative overflow-hidden active:scale-90 text-xl">1</button>
+                    <button onclick="selectSlot(2)" class="slot-btn aspect-square rounded-xl border-2 border-slate-100 bg-slate-50 hover:bg-orange-50 hover:border-orange-200 flex items-center justify-center transition-all font-bubbly font-bold text-slate-400 hover:text-orange-500 group relative overflow-hidden active:scale-90 text-xl">2</button>
+                    <button onclick="selectSlot(3)" class="slot-btn aspect-square rounded-xl border-2 border-slate-100 bg-slate-50 hover:bg-orange-50 hover:border-orange-200 flex items-center justify-center transition-all font-bubbly font-bold text-slate-400 hover:text-orange-500 group relative overflow-hidden active:scale-90 text-xl">3</button>
+                    <button onclick="selectSlot(4)" class="slot-btn aspect-square rounded-xl border-2 border-slate-100 bg-slate-50 hover:bg-orange-50 hover:border-orange-200 flex items-center justify-center transition-all font-bubbly font-bold text-slate-400 hover:text-orange-500 group relative overflow-hidden active:scale-90 text-xl">4</button>
+                    <button onclick="selectSlot(5)" class="slot-btn aspect-square rounded-xl border-2 border-slate-100 bg-slate-50 hover:bg-orange-50 hover:border-orange-200 flex items-center justify-center transition-all font-bubbly font-bold text-slate-400 hover:text-orange-500 group relative overflow-hidden active:scale-90 text-xl">5</button>
+                    <button onclick="selectSlot(6)" class="slot-btn aspect-square rounded-xl border-2 border-slate-100 bg-slate-50 hover:bg-orange-50 hover:border-orange-200 flex items-center justify-center transition-all font-bubbly font-bold text-slate-400 hover:text-orange-500 group relative overflow-hidden active:scale-90 text-xl">6</button>
+                </div>
+            </div>
+
+            <div class="group relative">
+                <label class="block text-xs font-black text-orange-300 uppercase tracking-widest mb-2 ml-3">Social Tax (The Fun Part)</label>
+                <textarea id="contribution" placeholder="I promise to..." 
+                          class="w-full bg-slate-50 border-2 border-slate-100 text-slate-700 p-4 rounded-2xl h-28 focus:outline-none focus:bg-white focus:border-orange-400 transition-all placeholder-slate-300 resize-none font-bold text-sm shadow-inner"></textarea>
+            </div>
+
+            <button onclick="submitRequest()" class="group w-full bg-orange-500 hover:bg-orange-400 text-white font-bubbly font-black py-4 rounded-2xl transition-all shadow-[0_4px_0_rgb(194,65,12)] hover:shadow-[0_2px_0_rgb(194,65,12)] hover:translate-y-[2px] active:translate-y-[4px] active:shadow-none mt-4 text-xl flex items-center justify-center gap-2">
+                <span>START THE VOTE</span>
+                <span class="text-2xl group-hover:-rotate-12 transition-transform">🚀</span>
+            </button>
+        </div>
+
+        <div id="feedback" class="hidden absolute inset-0 bg-white/95 backdrop-blur-sm z-20 flex flex-col items-center justify-center text-center p-8 space-y-6 rounded-[2.5rem]">
+            <div class="relative">
+                <div class="absolute inset-0 bg-orange-300 blur-2xl opacity-20 animate-pulse"></div>
+                <div id="statusIcon" class="text-7xl relative z-10 animate-bounce">🗳️</div>
+            </div>
+            
+            <div class="space-y-1">
+                <h2 id="statusTitle" class="text-3xl font-bubbly font-black text-slate-800">Asking the Room...</h2>
+                <p id="statusDesc" class="text-slate-400 font-bold text-sm">Fingers crossed, .</p>
+            </div>
+
+            <div class="w-full bg-slate-100 h-4 rounded-full overflow-hidden max-w-[200px] border border-slate-200">
+                <div id="loadingBar" class="h-full bg-orange-400 w-full animate-[progress_2s_ease-in-out_infinite] rounded-full"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const socket = new WebSocket('ws://' + window.location.host);
+        let selectedSlot = null;
+
+        function selectSlot(n) {
+            selectedSlot = n;
+            document.querySelectorAll('.slot-btn').forEach(b => {
+                b.className = "slot-btn aspect-square rounded-xl border-2 border-slate-100 bg-slate-50 hover:bg-orange-50 hover:border-orange-200 flex items-center justify-center transition-all font-bubbly font-bold text-slate-400 hover:text-orange-500 group relative overflow-hidden active:scale-90 text-xl";
+            });
+            const btn = event.currentTarget;
+            btn.className = "slot-btn aspect-square rounded-xl border-4 border-orange-400 bg-orange-50 flex items-center justify-center transition-all font-bubbly font-black text-orange-600 scale-105 shadow-md";
+        }
+
+        function submitRequest() {
+            const name = document.getElementById('userName').value;
+            const contribution = document.getElementById('contribution').value;
+
+            if(!name || !selectedSlot) return alert('Hey! You gotta pick a snack and tell us who you are!');
+            
+            socket.send(JSON.stringify({ 
+                action: "SUBMIT_REQUEST", 
+                name: name, 
+                contribution: contribution, 
+                slot: selectedSlot 
+            }));
+
+            document.getElementById('requestForm').classList.add('hidden');
+            document.getElementById('feedback').classList.remove('hidden'); 
+            const desc = document.getElementById('statusDesc');
+            desc.innerText = `Fingers crossed, ${name}!`;
+
+        }
+
+        socket.onmessage = (event) => {
+            const data = JSON.parse(event.data);
+            
+            if (data.type === 'PERSONAL_RESULT') {
+                const title = document.getElementById('statusTitle');
+                const icon = document.getElementById('statusIcon');
+                const desc = document.getElementById('statusDesc');
+                const bar = document.getElementById('loadingBar');
+
+                if (data.status === 'SUCCESS') {
+                    title.innerText = "YAY! UNLOCKED!";
+                    title.className = "text-3xl font-bubbly font-black text-green-500";
+                    icon.innerText = "🍪";
+                    desc.innerText = "The community loves you. Dispensing now.";
+                    bar.parentElement.classList.add('hidden'); // Stop loader
+                } else {
+                    title.innerText = "AWW, DENIED.";
+                    title.className = "text-3xl font-bubbly font-black text-red-500";
+                    icon.innerText = "🙅";
+                    desc.innerText = "The community has spoken. Try again later.";
+                    bar.parentElement.classList.add('hidden');
+                }
+
+                setTimeout(() => location.reload(), 5000);
+            }
+        };
+    </script>
+    
+    <style>
+        @keyframes progress { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+    </style>
+</body>
+</html>
